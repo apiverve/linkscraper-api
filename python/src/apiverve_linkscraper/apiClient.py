@@ -24,9 +24,10 @@ class ValidationError(LinkscraperAPIClientError):
 class LinkscraperAPIClient:
     # Validation rules for parameters (generated from schema)
     VALIDATION_RULES = {
-        "url": {"type": "string", "required": True, "format": "url"},
+        "url": {"type": "string", "required": True},
         "maxlinks": {"type": "number", "required": False, "default": "50"},
-        "includequery": {"type": "boolean", "required": False, "default": False}
+        "includequery": {"type": "boolean", "required": False, "default": False},
+        "unique": {"type": "boolean", "required": False, "default": False}
     }
 
     # Format validation patterns
