@@ -78,13 +78,21 @@ paths:
               properties:
                 url:
                   type: string
-                  description: The URL of the web page to scrape links from
+                  description: >-
+                    The URL of the web page to scrape links from (a full URL or
+                    a bare domain such as example.com; https:// is assumed when
+                    no scheme is given)
                 maxlinks:
                   type: number
                   description: Maximum number of links to scrape and return
                 includequery:
                   type: boolean
                   description: Include query strings in the scraped links
+                unique:
+                  type: boolean
+                  description: >-
+                    Return each href once, skipping repeats before the maxlinks
+                    cap (by default every anchor is returned, repeats included)
               required:
                 - url
 components:
