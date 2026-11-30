@@ -49,9 +49,10 @@ final _formatPatterns = {
 /// For more information, visit: https://apiverve.com/marketplace/linkscraper?utm_source=dart&utm_medium=referral&utm_content=readme
 ///
 /// Parameters:
-/// * [url] (required) - The URL of the web page to scrape links from [format: url]
+/// * [url] (required) - The URL of the web page to scrape links from (a full URL or a bare domain such as example.com; https:// is assumed when no scheme is given)
 /// * [maxlinks] - Maximum number of links to scrape and return
 /// * [includequery] - Include query strings in the scraped links
+/// * [unique] - Return each href once, skipping repeats before the maxlinks cap (by default every anchor is returned, repeats included)
 class LinkscraperClient {
   final String apiKey;
   final String baseUrl;
@@ -59,9 +60,10 @@ class LinkscraperClient {
 
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
-    'url': ValidationRule(type: 'string', required: true, format: 'url'),
+    'url': ValidationRule(type: 'string', required: true),
     'maxlinks': ValidationRule(type: 'number', required: false),
     'includequery': ValidationRule(type: 'boolean', required: false),
+    'unique': ValidationRule(type: 'boolean', required: false),
   };
 
   LinkscraperClient(this.apiKey, {
