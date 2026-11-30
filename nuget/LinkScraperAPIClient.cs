@@ -67,9 +67,10 @@ namespace APIVerve.API.LinkScraper
         /// <summary>Validation rules for parameters</summary>
         private static readonly Dictionary<string, ValidationRule> _validationRules = new Dictionary<string, ValidationRule>
         {
-            { "url", new ValidationRule { Type = "string", Required = true, Format = "url" } },
+            { "url", new ValidationRule { Type = "string", Required = true } },
             { "maxlinks", new ValidationRule { Type = "number", Required = false } },
-            { "includequery", new ValidationRule { Type = "boolean", Required = false } }
+            { "includequery", new ValidationRule { Type = "boolean", Required = false } },
+            { "unique", new ValidationRule { Type = "boolean", Required = false } }
         };
 
         /// <summary>Format validation patterns</summary>
